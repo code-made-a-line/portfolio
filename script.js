@@ -35,6 +35,7 @@
   const here = document.getElementById("here");
   const links = [...document.querySelectorAll(".bar nav a")];
   const names = { home: "home", about: "about", work: "work-samples", materials: "materials", contact: "contact" };
+  const sections = Object.keys(names).map((id) => document.getElementById(id)).filter(Boolean); // a section may be commented out
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
@@ -43,7 +44,7 @@
       links.forEach((a) => a.hash === "#" + id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  Object.keys(names).forEach((id) => io.observe(document.getElementById(id)));
+  sections.forEach((el) => io.observe(el));
 
   // scroll in-page ourselves so links work even where hash navigation is blocked (previews, embeds)
   document.addEventListener("click", (e) => {
@@ -58,6 +59,7 @@
 
 (() => {
   const viewer = document.getElementById("viewer");
+  if (!viewer) return; // materials section is hidden
   const frame = document.getElementById("viewer-frame");
   const missing = document.getElementById("viewer-missing");
   const name = document.getElementById("viewer-name");
